@@ -31,7 +31,6 @@ Les informations légales (raison sociale, SARL, capital, SIRET, RCS, TVA, adres
 - [ ] **Avis clients** : la section a été retirée faute de vrais avis. Elle peut être rétablie (styles `.reviews` conservés) dès que des avis authentiques sont disponibles.
 - [ ] **Mentions légales** : champs surlignés « À compléter » (e-mail, assureur et couverture de la décennale).
 - [ ] **Promesses à vérifier** : garantie décennale, déplacement offert pour le devis, réponse sous 24 h, installation de bornes de recharge (qualification IRVE requise au-delà de 3,7 kW).
-- [ ] **Image de partage** : `og:image` gagne à pointer vers une URL absolue une fois le domaine définitif connu.
 
 ## Formulaire de devis
 
@@ -42,7 +41,17 @@ Le formulaire (`#form-devis` dans `index.html`) fonctionne de deux façons :
 
 ## Déploiement
 
-Le site se publie tel quel avec GitHub Pages : dans les réglages du dépôt, rubrique « Pages », choisir la branche à publier et le dossier racine. Tous les chemins sont relatifs, le site fonctionne donc aussi bien sur `utilisateur.github.io/j2telec/` que sur un nom de domaine personnalisé.
+Le site est publié par GitHub Pages depuis la branche `claude/nifty-lamport-6r06vo` (dossier racine) et servi sur le domaine **j2t-elec.fr** (fichier `CNAME`). Chaque push redéploie le site.
+
+DNS à configurer chez le registrar (OVH) :
+
+| Sous-domaine | Type | Cible |
+| --- | --- | --- |
+| *(vide)* | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| *(vide)* | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `www` | CNAME | `kream0.github.io.` |
+
+Ne pas toucher aux enregistrements MX (e-mail). Une fois le DNS propagé, cocher « Enforce HTTPS » dans les réglages Pages du dépôt.
 
 ## Polices
 
