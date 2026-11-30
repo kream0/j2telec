@@ -469,6 +469,7 @@ html.theming *::after {
 }
 
 .logo__word {
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 800;
@@ -940,6 +941,8 @@ html.theming *::after {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  overflow: hidden;
   color: var(--b-muted);
 }
 
@@ -2039,6 +2042,10 @@ html.theming *::after {
   line-height: 1.4;
 }
 
+.contact__list li > div {
+  min-width: 0;
+}
+
 .contact__icon {
   display: grid;
   place-items: center;
@@ -2489,7 +2496,7 @@ html.theming *::after {
   }
 
   .hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     padding-top: clamp(2.5rem, 7vw, 4rem);
   }
@@ -2522,7 +2529,7 @@ html.theming *::after {
   .why,
   .faq,
   .contact__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .why__head,
@@ -2656,6 +2663,10 @@ html.theming *::after {
     font-size: 2.9rem;
   }
 
+  .board__brand-name {
+    display: none;
+  }
+
   .board__meter {
     gap: 1rem;
     padding: 1rem;
@@ -2688,7 +2699,39 @@ html.theming *::after {
   }
 }
 
+@media (max-width: 400px) {
+  .logo__word {
+    font-size: 1.15rem;
+  }
+
+  .logo__mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .header__actions {
+    gap: 0.4rem;
+  }
+}
+
 @media (max-width: 380px) {
+  .board__meter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .board__gauge {
+    padding-bottom: 0;
+    text-align: left;
+  }
+
+  .board__brand,
+  .board__status,
+  .board__label {
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+
   .breaker__icon {
     display: none;
   }

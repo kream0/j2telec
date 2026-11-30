@@ -318,9 +318,9 @@
       var endpoint = form.dataset.endpoint;
 
       if (!endpoint) {
-        // Pas de service d'envoi configuré : on prépare un e-mail prérempli.
+        // Pas de service d'envoi configuré : on prépare un e-mail ou, à défaut, un SMS prérempli.
         var lines = [
-          'Besoin : ' + (data.get('besoin') || ''),
+          'Demande de devis — ' + (data.get('besoin') || ''),
           'Nom : ' + data.get('nom'),
           'Téléphone : ' + data.get('telephone'),
           'E-mail : ' + (data.get('email') || '—'),
@@ -328,10 +328,16 @@
           '',
           data.get('message') || ''
         ];
-        window.location.href = 'mailto:' + form.dataset.mailto +
-          '?subject=' + encodeURIComponent('Demande de devis — ' + (data.get('besoin') || 'J2T ELEC')) +
-          '&body=' + encodeURIComponent(lines.join('\n'));
-        showSuccess('Votre e-mail est prêt.', 'Il ne vous reste qu’à l’envoyer depuis votre messagerie, qui vient de s’ouvrir.');
+        var body = encodeURIComponent(lines.join('\n').trim());
+        if (form.dataset.mailto) {
+          window.location.href = 'mailto:' + form.dataset.mailto +
+            '?subject=' + encodeURIComponent('Demande de devis — ' + (data.get('besoin') || 'J2T ELEC SERVICE')) +
+            '&body=' + body;
+          showSuccess('Votre e-mail est prêt.', 'Il ne vous reste qu’à l’envoyer depuis votre messagerie, qui vient de s’ouvrir.');
+        } else {
+          window.location.href = 'sms:' + form.dataset.sms + '?&body=' + body;
+          showSuccess('Votre message est prêt.', 'Il ne vous reste qu’à l’envoyer depuis votre application SMS, qui vient de s’ouvrir. Rien ne s’est ouvert ? Appelez-nous directement.');
+        }
         return;
       }
 
