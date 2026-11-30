@@ -20,7 +20,7 @@
       window.setTimeout(function () { root.classList.remove('theming'); }, 500);
     }
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.content = theme === 'dark' ? '#090C10' : '#F4F2EB';
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#07140F' : '#F4F2EB';
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
     }
