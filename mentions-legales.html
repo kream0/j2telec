@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Mentions légales — J2T ELEC</title>
+  <meta name="description" content="Mentions légales et politique de protection des données personnelles du site J2T ELEC.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F4F2EB">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Thème appliqué avant le premier rendu pour éviter tout flash -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('j2t-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="header is-scrolled" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="J2T ELEC — retour à l’accueil">
+        <span class="logo__mark" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-bolt"/></svg></span>
+        <span class="logo__word">J2T<span>ELEC</span></span>
+      </a>
+
+      <div class="header__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode sombre" data-theme-toggle>
+          <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn--outline btn--sm" href="index.html">Retour au site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal" id="contenu">
+    <div class="container">
+      <div class="legal__inner">
+        <p class="eyebrow">Informations légales</p>
+        <h1>Mentions légales</h1>
+
+        <h2 id="editeur">Éditeur du site</h2>
+        <dl>
+          <dt>Raison sociale</dt>
+          <dd>J2T ELEC</dd>
+          <dt>Forme juridique</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>Adresse du siège</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>SIRET</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>RCS / RM</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>N° de TVA</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>Téléphone</dt>
+          <dd><a class="link" href="tel:+33123456789">01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</a></dd>
+          <dt>E-mail</dt>
+          <dd><a class="link" href="mailto:contact@j2telec.fr">contact@j2telec.fr</a></dd>
+          <dt>Directeur de la publication</dt>
+          <dd><span class="todo">À compléter</span></dd>
+          <dt>Assurance décennale et RC&nbsp;pro</dt>
+          <dd>Assureur&nbsp;: <span class="todo">À compléter</span><br>Couverture géographique&nbsp;: <span class="todo">À compléter</span></dd>
+        </dl>
+
+        <h2 id="hebergement">Hébergement</h2>
+        <p>Ce site est hébergé par GitHub Pages, un service de GitHub, Inc., 88&nbsp;Colin P.&nbsp;Kelly Jr.&nbsp;Street, San Francisco, CA&nbsp;94107, États-Unis.</p>
+
+        <h2 id="propriete">Propriété intellectuelle</h2>
+        <p>L’ensemble des contenus de ce site (textes, éléments graphiques, logo, mise en page) est la propriété de J2T&nbsp;ELEC, sauf mention contraire. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite.</p>
+        <p>Les polices de caractères utilisées (Bricolage Grotesque, Instrument Sans, Geist Mono) sont diffusées sous licence libre SIL Open Font License.</p>
+
+        <h2 id="donnees">Données personnelles</h2>
+        <p>Les informations saisies dans le formulaire de demande de devis (nom, téléphone, e-mail, code postal, description du projet) sont utilisées uniquement pour répondre à votre demande et établir votre devis. Le responsable de traitement est J2T&nbsp;ELEC.</p>
+        <p>Ce traitement repose sur les mesures précontractuelles prises à votre demande et sur notre intérêt légitime à répondre aux personnes qui nous sollicitent. Vos données ne sont ni vendues, ni cédées, ni transmises à des tiers à des fins commerciales.</p>
+        <p>Elles sont conservées le temps nécessaire au traitement de votre demande, et au maximum trois ans après notre dernier échange si vous n’êtes pas devenu client.</p>
+        <p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition. Pour l’exercer, écrivez-nous à <a class="link" href="mailto:contact@j2telec.fr">contact@j2telec.fr</a>. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a class="link" href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+
+        <h2 id="cookies">Cookies</h2>
+        <p>Ce site ne dépose aucun cookie de suivi, de mesure d’audience ou de publicité. Seule votre préférence d’affichage (thème clair ou sombre) est enregistrée dans votre navigateur, sans être transmise à quiconque.</p>
+        <p>Les polices de caractères sont hébergées sur ce site&nbsp;: leur affichage n’entraîne aucune connexion à un service tiers.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="padding-top:0">
+    <div class="container">
+      <div class="footer__bottom" style="border-top:0">
+        <p>© <span data-year>2026</span> J2T&nbsp;ELEC. Tous droits réservés.</p>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="index.html#devis">Demander un devis</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

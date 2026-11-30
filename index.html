@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>J2T ELEC — Électricien : dépannage, rénovation, tableau, borne de recharge</title>
+  <meta name="description" content="J2T ELEC, artisan électricien. Dépannage rapide, mise aux normes, tableau électrique, borne de recharge, éclairage et domotique. Devis gratuit sous 24 h, travaux garantis.">
+  <meta name="theme-color" content="#F4F2EB">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="J2T ELEC">
+  <meta property="og:title" content="J2T ELEC — L’électricité bien faite, du premier coup.">
+  <meta property="og:description" content="Dépannage, rénovation, tableau électrique, borne de recharge. Devis gratuit sous 24 h, travaux garantis.">
+  <meta property="og:image" content="assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Thème appliqué avant le premier rendu pour éviter tout flash -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('j2t-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Données structurées — À COMPLÉTER avec les coordonnées réelles de l'entreprise -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "name": "J2T ELEC",
+    "description": "Artisan électricien : dépannage, rénovation et mise aux normes, tableau électrique, borne de recharge, éclairage et domotique.",
+    "telephone": "+33123456789",
+    "email": "contact@j2telec.fr",
+    "priceRange": "€€",
+    "areaServed": "France"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Le devis est-il vraiment gratuit ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Pour tous vos projets de travaux, le devis est gratuit et sans engagement, déplacement compris. Pour un dépannage, le tarif vous est annoncé avant toute intervention." } },
+      { "@type": "Question", "name": "En combien de temps pouvez-vous intervenir ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pour une urgence, nous faisons le maximum pour intervenir dans la journée. Pour des travaux planifiés, la date est fixée avec vous dès la validation du devis, puis respectée." } },
+      { "@type": "Question", "name": "Mon installation est ancienne : faut-il tout refaire ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pas forcément. Nous commençons par un diagnostic, puis nous distinguons ce qui relève de la mise en sécurité prioritaire de ce qui peut attendre." } },
+      { "@type": "Question", "name": "Installez-vous des bornes de recharge pour véhicule électrique ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui, en maison individuelle comme en copropriété ou en entreprise : étude de votre installation, choix de la puissance, pose et mise en service." } },
+      { "@type": "Question", "name": "Vos travaux sont-ils garantis ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui. Nos interventions sont couvertes par une assurance responsabilité civile professionnelle et une garantie décennale. Les attestations sont fournies sur simple demande." } },
+      { "@type": "Question", "name": "Travaillez-vous aussi pour les professionnels ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Oui : commerces, bureaux, locaux d’activité, copropriétés et syndics. Nous adaptons nos horaires d’intervention pour limiter l’impact sur votre activité." } }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ───────────── Icônes (sprite SVG) ───────────── -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7.5v4M12 7.5v4M16 7.5v4M8 15v1.5M12 15v1.5M16 15v1.5"/></symbol>
+    <symbol id="i-charger" viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h1.5a2 2 0 0 1 2 2v4.5a1.75 1.75 0 0 0 3.5 0V8l-2-2"/><path d="m9.75 7.5-2 3.5h2.5l-2 3.5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+    <symbol id="i-socket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12.5h.01M15 12.5h.01M12 7.5v1.5"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8.5h16M8 5.75h.01M11.5 5.75h.01"/><rect x="8" y="12" width="8" height="5.5" rx="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m11 3 1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ───────────── En-tête ───────────── -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="J2T ELEC — retour en haut de page">
+        <span class="logo__mark" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-bolt"/></svg></span>
+        <span class="logo__word">J2T<span>ELEC</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#engagements">Engagements</a></li>
+          <li><a href="#avis">Avis</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Passer en mode sombre" data-theme-toggle>
+          <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="header__phone" href="tel:+33123456789">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span>01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</span>
+        </a>
+        <a class="btn btn--primary btn--sm header__cta" href="#devis">Devis gratuit</a>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu" data-menu-toggle>
+          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="menu-mobile" hidden>
+      <nav class="container mobile-menu__inner" aria-label="Navigation mobile">
+        <ul>
+          <li><a href="#services"><span>01</span>Services</a></li>
+          <li><a href="#methode"><span>02</span>Méthode</a></li>
+          <li><a href="#engagements"><span>03</span>Engagements</a></li>
+          <li><a href="#avis"><span>04</span>Avis clients</a></li>
+          <li><a href="#faq"><span>05</span>Questions fréquentes</a></li>
+        </ul>
+        <div class="mobile-menu__cta">
+          <a class="btn btn--primary btn--lg" href="#devis">Demander un devis gratuit</a>
+          <a class="btn btn--outline btn--lg" href="tel:+33123456789">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>01&nbsp;23&nbsp;45&nbsp;67&nbsp;89
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="pill" data-reveal>
+            <span class="pill__dot" aria-hidden="true"></span>
+            Artisan électricien · Devis gratuit sous 24&nbsp;h
+          </p>
+
+          <h1 id="hero-title" data-reveal style="--d:1">
+            L’électricité bien&nbsp;faite, <span class="mark">du premier coup.</span>
+          </h1>
+
+          <p class="hero__lead" data-reveal style="--d:2">
+            Dépannage, rénovation, tableau électrique, borne de recharge&nbsp;: J2T&nbsp;ELEC sécurise et modernise votre installation, avec un devis clair et un chantier laissé propre.
+          </p>
+
+          <div class="hero__cta" data-reveal style="--d:3">
+            <a class="btn btn--primary btn--lg" href="#devis">
+              Demander un devis gratuit
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--outline btn--lg" href="tel:+33123456789">
+              <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+              01&nbsp;23&nbsp;45&nbsp;67&nbsp;89
+            </a>
+          </div>
+
+          <ul class="hero__trust" data-reveal style="--d:4">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Garantie décennale</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Norme NF&nbsp;C&nbsp;15-100</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Déplacement offert pour le devis</li>
+          </ul>
+        </div>
+
+        <!-- Tableau électrique interactif -->
+        <div class="hero__visual" data-reveal style="--d:2">
+          <div class="chip chip--a" aria-hidden="true">
+            <span class="chip__icon"><svg class="icon"><use href="#i-file"/></svg></span>
+            <span><strong>Devis gratuit</strong><small>Réponse sous 24&nbsp;h</small></span>
+          </div>
+          <div class="chip chip--b" aria-hidden="true">
+            <span class="chip__icon chip__icon--ok"><svg class="icon"><use href="#i-check"/></svg></span>
+            <span><strong>Conforme</strong><small>NF&nbsp;C&nbsp;15-100</small></span>
+          </div>
+
+          <section class="board" id="tableau" aria-label="Tableau électrique interactif (démonstration)">
+            <header class="board__head">
+              <span class="board__brand">
+                <svg class="icon icon--fill" aria-hidden="true"><use href="#i-bolt"/></svg>
+                Tableau · J2T&nbsp;ELEC
+              </span>
+              <span class="board__status"><span class="led" aria-hidden="true"></span><span data-board-status>Sous tension</span></span>
+            </header>
+
+            <div class="board__meter">
+              <div>
+                <span class="board__label">Puissance appelée</span>
+                <p class="board__value"><span data-board-kw>5,4</span><small>kW</small></p>
+              </div>
+              <div class="board__gauge">
+                <span class="board__label">Abonnement 12&nbsp;kVA</span>
+                <div class="gauge" aria-hidden="true"><span class="gauge__fill" data-board-gauge style="--p:.45"></span></div>
+              </div>
+            </div>
+
+            <ul class="board__rows">
+              <li class="breaker">
+                <span class="breaker__icon" aria-hidden="true"><svg class="icon"><use href="#i-bulb"/></svg></span>
+                <span class="breaker__text"><strong id="b-light">Éclairage</strong><small>10&nbsp;A · pilote le thème du site</small></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="b-light" data-kw="0.4" data-light-switch></button>
+              </li>
+              <li class="breaker">
+                <span class="breaker__icon" aria-hidden="true"><svg class="icon"><use href="#i-socket"/></svg></span>
+                <span class="breaker__text"><strong id="b-prises">Prises</strong><small>16&nbsp;A · 1,8&nbsp;kW</small></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="b-prises" data-kw="1.8"></button>
+              </li>
+              <li class="breaker">
+                <span class="breaker__icon" aria-hidden="true"><svg class="icon"><use href="#i-oven"/></svg></span>
+                <span class="breaker__text"><strong id="b-cuisine">Cuisine</strong><small>32&nbsp;A · 3,2&nbsp;kW</small></span>
+                <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="b-cuisine" data-kw="3.2"></button>
+              </li>
+              <li class="breaker">
+                <span class="breaker__icon" aria-hidden="true"><svg class="icon"><use href="#i-charger"/></svg></span>
+                <span class="breaker__text"><strong id="b-borne">Borne de recharge</strong><small>32&nbsp;A · 7,4&nbsp;kW</small></span>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="b-borne" data-kw="7.4"></button>
+              </li>
+              <li class="breaker">
+                <span class="breaker__icon" aria-hidden="true"><svg class="icon"><use href="#i-thermo"/></svg></span>
+                <span class="breaker__text"><strong id="b-chauffage">Chauffage</strong><small>20&nbsp;A · 2,0&nbsp;kW</small></span>
+                <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="b-chauffage" data-kw="2"></button>
+              </li>
+            </ul>
+
+            <p class="board__foot" data-board-foot>
+              <span class="board__hint">Essayez&nbsp;: chaque disjoncteur est interactif.</span>
+              <span class="board__trip">
+                <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+                <span>Ça disjoncte&#8239;! Un tableau bien dimensionné évite ça. <a href="#devis" data-service="Tableau électrique">On en parle&#8239;?</a></span>
+              </span>
+            </p>
+            <p class="sr-only" aria-live="polite" data-board-live></p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Bandeau défilant -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <ul>
+            <li>Dépannage</li><li>Mise aux normes</li><li>Tableau électrique</li><li>Borne de recharge</li><li>Éclairage</li><li>Domotique</li><li>Chauffage</li><li>Rénovation</li>
+          </ul>
+          <ul>
+            <li>Dépannage</li><li>Mise aux normes</li><li>Tableau électrique</li><li>Borne de recharge</li><li>Éclairage</li><li>Domotique</li><li>Chauffage</li><li>Rénovation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Chiffres / promesses ───────────── -->
+    <section class="promises" aria-label="Nos promesses en chiffres">
+      <div class="container">
+        <ul class="promises__grid">
+          <li data-reveal>
+            <p class="promises__num">24<small>h</small></p>
+            <p class="promises__txt">pour répondre à votre demande de devis</p>
+          </li>
+          <li data-reveal style="--d:1">
+            <p class="promises__num">0<small>€</small></p>
+            <p class="promises__txt">le devis et le déplacement pour le chiffrage</p>
+          </li>
+          <li data-reveal style="--d:2">
+            <p class="promises__num">10<small>ans</small></p>
+            <p class="promises__txt">de garantie décennale sur nos installations</p>
+          </li>
+          <li data-reveal style="--d:3">
+            <p class="promises__num">100<small>%</small></p>
+            <p class="promises__txt">de travaux conformes à la norme NF&nbsp;C&nbsp;15-100</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Services ───────────── -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Nos services</p>
+          <h2 id="services-title" data-reveal style="--d:1">Tout ce qui touche à votre électricité. <span class="dim">Rien d’autre.</span></h2>
+          <p class="section__lead" data-reveal style="--d:2">Du simple dépannage à la rénovation complète, un seul interlocuteur qui connaît son métier, pour les particuliers comme pour les professionnels.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--feature" data-reveal>
+            <div class="card__wave" aria-hidden="true">
+              <svg viewBox="0 0 600 120" preserveAspectRatio="none"><path class="wave-base" d="M0 60h150l14-34 20 78 22-96 18 86 14-34h70l12-22 16 44 12-22h252"/><path class="wave-pulse" d="M0 60h150l14-34 20 78 22-96 18 86 14-34h70l12-22 16 44 12-22h252" pathLength="1"/></svg>
+            </div>
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+            <span class="tag">Intervention rapide</span>
+            <h3>Dépannage &amp; urgences</h3>
+            <p>Panne de courant, court-circuit, disjoncteur qui saute&nbsp;: on trouve l’origine, on répare durablement et on vous explique ce qui s’est passé.</p>
+            <ul class="card__list">
+              <li>Recherche de panne</li>
+              <li>Mise en sécurité</li>
+              <li>Remplacement d’appareillage</li>
+            </ul>
+            <a class="card__link" href="#devis" data-service="Dépannage">Demander une intervention<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card card--wide" data-reveal style="--d:1">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>Rénovation &amp; mise aux normes</h3>
+            <p>Installation vétuste, achat d’un bien ancien, travaux d’agrandissement&nbsp;: nous remettons votre électricité en sécurité et en conformité, pièce par pièce ou en totalité.</p>
+            <ul class="card__list">
+              <li>Diagnostic complet</li>
+              <li>Mise à la terre &amp; différentiels 30&nbsp;mA</li>
+            </ul>
+            <a class="card__link" href="#devis" data-service="Rénovation / mise aux normes">Demander un devis<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-reveal>
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></span>
+            <h3>Tableau électrique</h3>
+            <p>Remplacement, extension ou création d’un tableau clair, étiqueté et dimensionné pour vos usages d’aujourd’hui et de demain.</p>
+            <a class="card__link" href="#devis" data-service="Tableau électrique">Demander un devis<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-reveal style="--d:1">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-charger"/></svg></span>
+            <h3>Borne de recharge</h3>
+            <p>Étude de votre installation, choix de la puissance, pose et mise en service de votre borne, à la maison comme en entreprise.</p>
+            <a class="card__link" href="#devis" data-service="Borne de recharge">Demander un devis<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-reveal style="--d:2">
+            <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg></span>
+            <h3>Éclairage &amp; domotique</h3>
+            <p>Éclairage LED intérieur et extérieur, volets, scénarios connectés&nbsp;: plus de confort, moins de consommation.</p>
+            <a class="card__link" href="#devis" data-service="Éclairage / domotique">Demander un devis<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card card--strip" data-reveal>
+            <div>
+              <h3>Et aussi</h3>
+              <ul class="chips">
+                <li>Chauffage électrique</li>
+                <li>VMC</li>
+                <li>Interphone &amp; visiophone</li>
+                <li>Alarme</li>
+                <li>Réseau RJ45</li>
+                <li>Construction neuve</li>
+                <li>Locaux professionnels</li>
+              </ul>
+            </div>
+            <a class="btn btn--dark" href="#devis" data-service="Autre">
+              Parler de mon projet
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Urgence ───────────── -->
+    <section class="urgent" id="urgence" aria-labelledby="urgent-title">
+      <div class="container urgent__grid">
+        <div class="urgent__copy">
+          <p class="eyebrow eyebrow--volt" data-reveal>Urgence électrique</p>
+          <h2 id="urgent-title" data-reveal style="--d:1">Plus de courant&#8239;? Une odeur de brûlé&#8239;? <span class="volt">Ne prenez aucun risque.</span></h2>
+          <p class="urgent__lead" data-reveal style="--d:2">Un électricien vous répond, établit un premier diagnostic par téléphone et intervient au plus vite.</p>
+          <a class="btn btn--primary btn--xl" href="tel:+33123456789" data-reveal style="--d:3">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            01&nbsp;23&nbsp;45&nbsp;67&nbsp;89
+          </a>
+        </div>
+
+        <div class="urgent__steps" data-reveal style="--d:2">
+          <h3>En attendant notre arrivée</h3>
+          <ol>
+            <li><span>1</span><p><strong>Coupez le disjoncteur général</strong> en cas d’odeur de brûlé, d’étincelles ou d’échauffement.</p></li>
+            <li><span>2</span><p><strong>Ne touchez à rien d’endommagé</strong>&nbsp;: ni câble, ni appareil, ni prise, surtout en présence d’eau.</p></li>
+            <li><span>3</span><p><strong>Appelez-nous</strong>&nbsp;: nous vous guidons par téléphone avant de nous déplacer.</p></li>
+          </ol>
+          <p class="urgent__note">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+            <span>Danger immédiat (incendie, personne électrisée)&nbsp;: appelez le <a href="tel:18">18</a> ou le <a href="tel:112">112</a>.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Méthode ───────────── -->
+    <section class="section" id="methode" aria-labelledby="methode-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Notre méthode</p>
+          <h2 id="methode-title" data-reveal style="--d:1">Simple, clair, <span class="dim">sans mauvaise surprise.</span></h2>
+        </header>
+
+        <ol class="steps" data-steps>
+          <li class="step">
+            <span class="step__node" aria-hidden="true">01</span>
+            <h3>Vous nous contactez</h3>
+            <p>Par téléphone ou via le formulaire. Nous vous rappelons rapidement pour bien comprendre votre besoin.</p>
+          </li>
+          <li class="step">
+            <span class="step__node" aria-hidden="true">02</span>
+            <h3>Diagnostic &amp; devis</h3>
+            <p>Visite sur place si nécessaire, puis devis détaillé, gratuit et sans engagement. Le prix annoncé est le prix payé.</p>
+          </li>
+          <li class="step">
+            <span class="step__node" aria-hidden="true">03</span>
+            <h3>Intervention</h3>
+            <p>À la date convenue. Vos sols et meubles sont protégés, le travail est soigné, le chantier nettoyé.</p>
+          </li>
+          <li class="step">
+            <span class="step__node" aria-hidden="true">04</span>
+            <h3>Contrôle &amp; garantie</h3>
+            <p>Tests de sécurité, explications, facture claire. Vos travaux sont couverts par nos assurances.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── Engagements ───────────── -->
+    <section class="section section--tint" id="engagements" aria-labelledby="engagements-title">
+      <div class="container why">
+        <header class="why__head">
+          <p class="eyebrow" data-reveal>Nos engagements</p>
+          <h2 id="engagements-title" data-reveal style="--d:1">Un artisan, <span class="dim">pas une plateforme.</span></h2>
+          <p class="section__lead" data-reveal style="--d:2">Chez J2T&nbsp;ELEC, la personne qui établit votre devis est celle qui réalise vos travaux, et celle que vous rappelez si vous avez une question.</p>
+          <a class="btn btn--dark" href="#devis" data-reveal style="--d:3">
+            Demander un devis gratuit
+            <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </header>
+
+        <ul class="why__grid">
+          <li data-reveal>
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <h3>Devis détaillé, prix ferme</h3>
+            <p>Chaque poste est chiffré. Aucun supplément sans votre accord écrit.</p>
+          </li>
+          <li data-reveal style="--d:1">
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <h3>Ponctualité</h3>
+            <p>Nous arrivons à l’heure convenue, et nous vous prévenons au moindre contretemps.</p>
+          </li>
+          <li data-reveal>
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+            <h3>Chantier propre</h3>
+            <p>Protection des lieux, saignées rebouchées, gravats évacués, coup de balai final.</p>
+          </li>
+          <li data-reveal style="--d:1">
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+            <h3>Matériel de qualité</h3>
+            <p>Appareillage de marques reconnues, certifié NF, choisi pour durer.</p>
+          </li>
+          <li data-reveal>
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <h3>Conseils honnêtes</h3>
+            <p>Nous ne remplaçons que ce qui doit l’être, et nous vous expliquons pourquoi.</p>
+          </li>
+          <li data-reveal style="--d:1">
+            <span class="why__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>Travaux assurés</h3>
+            <p>Responsabilité civile professionnelle et garantie décennale, attestations sur demande.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Avis ───────────── -->
+    <!-- ⚠ CONTENU D'EXEMPLE : remplacer ces trois témoignages par de vrais avis clients avant la mise en ligne. -->
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow" data-reveal>Avis clients</p>
+          <h2 id="avis-title" data-reveal style="--d:1">Ils nous ont ouvert leur porte. <span class="dim">Ils en parlent mieux que nous.</span></h2>
+        </header>
+
+        <div class="reviews">
+          <figure class="review" data-reveal>
+            <blockquote>
+              <p>Tableau entièrement refait dans une maison des années 70. Devis précis, délais tenus, et un tableau enfin lisible où chaque circuit est étiqueté. Rien à redire.</p>
+            </blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">SM</span>
+              <span><strong>Sophie M.</strong><small>Remplacement de tableau</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review review--accent" data-reveal style="--d:1">
+            <blockquote>
+              <p>Plus de courant un dimanche soir. Rappelé en dix minutes, dépanné dans la foulée, avec des explications claires et un tarif annoncé avant l’intervention.</p>
+            </blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">TR</span>
+              <span><strong>Thomas R.</strong><small>Dépannage en urgence</small></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review" data-reveal style="--d:2">
+            <blockquote>
+              <p>Installation d’une borne de recharge dans notre garage. Travail soigné, câblage invisible, et de vrais conseils sur la puissance à choisir. Je recommande.</p>
+            </blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">CL</span>
+              <span><strong>Claire L.</strong><small>Borne de recharge</small></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── FAQ ───────────── -->
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <header class="faq__head">
+          <p class="eyebrow" data-reveal>Questions fréquentes</p>
+          <h2 id="faq-title" data-reveal style="--d:1">Vous vous demandez sûrement…</h2>
+          <p class="section__lead" data-reveal style="--d:2">Une autre question&#8239;? Le plus simple est encore de nous appeler&nbsp;: <a class="link" href="tel:+33123456789">01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</a>.</p>
+        </header>
+
+        <div class="faq__list" data-reveal style="--d:1">
+          <details name="faq" open>
+            <summary><h3>Le devis est-il vraiment gratuit&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Oui. Pour tous vos projets de travaux, le devis est gratuit et sans engagement, déplacement compris. Pour un dépannage, le tarif vous est annoncé avant toute intervention&nbsp;: vous décidez en connaissance de cause.</p></div>
+          </details>
+          <details name="faq">
+            <summary><h3>En combien de temps pouvez-vous intervenir&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Pour une urgence, nous faisons le maximum pour intervenir dans la journée. Pour des travaux planifiés, la date est fixée avec vous dès la validation du devis, puis respectée.</p></div>
+          </details>
+          <details name="faq">
+            <summary><h3>Mon installation est ancienne&nbsp;: faut-il tout refaire&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Pas forcément. Nous commençons par un diagnostic, puis nous distinguons ce qui relève de la mise en sécurité prioritaire (protection différentielle, mise à la terre, tableau) de ce qui peut attendre. Vous avancez à votre rythme et selon votre budget.</p></div>
+          </details>
+          <details name="faq">
+            <summary><h3>Installez-vous des bornes de recharge pour véhicule électrique&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Oui, en maison individuelle comme en copropriété ou en entreprise&nbsp;: étude de votre installation, choix de la puissance, pose et mise en service. Nous vous indiquons aussi les aides auxquelles vous pouvez prétendre selon votre situation.</p></div>
+          </details>
+          <details name="faq">
+            <summary><h3>Vos travaux sont-ils garantis&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Oui. Nos interventions sont couvertes par une assurance responsabilité civile professionnelle et une garantie décennale. Les attestations vous sont fournies sur simple demande, avant même la signature du devis.</p></div>
+          </details>
+          <details name="faq">
+            <summary><h3>Travaillez-vous aussi pour les professionnels&#8239;?</h3><span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><p>Oui&nbsp;: commerces, bureaux, locaux d’activité, copropriétés et syndics. Nous adaptons nos horaires d’intervention pour limiter l’impact sur votre activité.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact / devis ───────────── -->
+    <section class="section contact" id="devis" aria-labelledby="devis-title">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow" data-reveal>Devis gratuit</p>
+          <h2 id="devis-title" data-reveal style="--d:1">Parlons de <span class="mark">votre projet.</span></h2>
+          <p class="section__lead" data-reveal style="--d:2">Décrivez votre besoin en deux minutes. Nous vous rappelons sous 24&nbsp;h ouvrées avec une première réponse concrète.</p>
+
+          <ul class="contact__list" data-reveal style="--d:3">
+            <li>
+              <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <div><small>Téléphone</small><a href="tel:+33123456789">01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <div><small>E-mail</small><a href="mailto:contact@j2telec.fr">contact@j2telec.fr</a></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <div><small>Horaires</small><p>Du lundi au vendredi, 8&nbsp;h – 19&nbsp;h<br>Samedi, 9&nbsp;h – 13&nbsp;h</p></div>
+            </li>
+            <li>
+              <span class="contact__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <div><small>Zone d’intervention</small><p>Votre ville et 30&nbsp;km alentour</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card" data-reveal style="--d:2">
+          <!--
+            Envoi du formulaire :
+            - renseigner data-endpoint avec l'URL d'un service de formulaire (Formspree, Basin, Netlify Forms…) pour un envoi direct ;
+            - sinon, le formulaire ouvre la messagerie du visiteur avec un e-mail prérempli (adresse : data-mailto).
+          -->
+          <form class="form" id="form-devis" novalidate data-endpoint="" data-mailto="contact@j2telec.fr">
+            <fieldset class="form__group">
+              <legend>Votre besoin</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="besoin" value="Dépannage"><span>Dépannage</span></label>
+                <label class="choice"><input type="radio" name="besoin" value="Rénovation / mise aux normes"><span>Rénovation</span></label>
+                <label class="choice"><input type="radio" name="besoin" value="Tableau électrique"><span>Tableau</span></label>
+                <label class="choice"><input type="radio" name="besoin" value="Borne de recharge"><span>Borne de recharge</span></label>
+                <label class="choice"><input type="radio" name="besoin" value="Éclairage / domotique"><span>Éclairage &amp; domotique</span></label>
+                <label class="choice"><input type="radio" name="besoin" value="Autre" checked><span>Autre</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="f-nom">Nom et prénom <span aria-hidden="true">*</span></label>
+                <input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="e-nom">
+                <p class="field__error" id="e-nom" hidden>Indiquez votre nom pour que nous sachions qui rappeler.</p>
+              </div>
+              <div class="field">
+                <label for="f-tel">Téléphone <span aria-hidden="true">*</span></label>
+                <input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required aria-describedby="e-tel">
+                <p class="field__error" id="e-tel" hidden>Indiquez un numéro de téléphone valide (10 chiffres).</p>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="f-email">E-mail <span class="field__opt">facultatif</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email">
+                <p class="field__error" id="e-email" hidden>Cette adresse e-mail ne semble pas valide.</p>
+              </div>
+              <div class="field">
+                <label for="f-cp">Code postal <span class="field__opt">facultatif</span></label>
+                <input id="f-cp" name="code_postal" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="e-cp">
+                <p class="field__error" id="e-cp" hidden>Le code postal comporte 5 chiffres.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-msg">Votre projet <span class="field__opt">facultatif</span></label>
+              <textarea id="f-msg" name="message" rows="4" placeholder="Type de logement, travaux envisagés, délai souhaité…"></textarea>
+            </div>
+
+            <!-- Piège anti-robots : champ invisible à ne pas remplir -->
+            <div class="hp" aria-hidden="true">
+              <label for="f-site">Ne pas remplir</label>
+              <input id="f-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn--primary btn--lg form__submit" type="submit">
+              <span>Envoyer ma demande</span>
+              <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+
+            <p class="form__legal">Vos informations servent uniquement à traiter votre demande. Elles ne sont jamais cédées à des tiers. <a class="link" href="mentions-legales.html#donnees">En savoir plus</a>.</p>
+            <p class="form__status" role="alert" hidden data-form-error></p>
+          </form>
+
+          <div class="form-success" hidden tabindex="-1" data-form-success>
+            <span class="form-success__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+            <h3 data-form-success-title>Demande bien reçue.</h3>
+            <p data-form-success-text>Merci&#8239;! Nous vous rappelons sous 24&nbsp;h ouvrées.</p>
+            <p>Une urgence&#8239;? Appelez-nous directement&nbsp;: <a class="link" href="tel:+33123456789">01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────── Pied de page ───────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo logo--light" href="#top" aria-label="J2T ELEC — retour en haut de page">
+            <span class="logo__mark" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-bolt"/></svg></span>
+            <span class="logo__word">J2T<span>ELEC</span></span>
+          </a>
+          <p>Artisan électricien. Dépannage, rénovation, tableau électrique, borne de recharge, éclairage et domotique.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="#services">Dépannage &amp; urgences</a></li>
+            <li><a href="#services">Rénovation &amp; mise aux normes</a></li>
+            <li><a href="#services">Tableau électrique</a></li>
+            <li><a href="#services">Borne de recharge</a></li>
+            <li><a href="#services">Éclairage &amp; domotique</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="L’entreprise">
+          <h2>L’entreprise</h2>
+          <ul>
+            <li><a href="#methode">Notre méthode</a></li>
+            <li><a href="#engagements">Nos engagements</a></li>
+            <li><a href="#avis">Avis clients</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="tel:+33123456789">01&nbsp;23&nbsp;45&nbsp;67&nbsp;89</a></li>
+            <li><a href="mailto:contact@j2telec.fr">contact@j2telec.fr</a></li>
+            <li><a href="#devis">Demander un devis gratuit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer__giant" aria-hidden="true">J2T ELEC</p>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> J2T&nbsp;ELEC. Tous droits réservés.</p>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#donnees">Données personnelles</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ───────────── Barre d'action mobile ───────────── -->
+  <div class="dock" data-dock>
+    <a class="btn btn--outline" href="tel:+33123456789">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Appeler
+    </a>
+    <a class="btn btn--primary" href="#devis">Devis gratuit</a>
+  </div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
